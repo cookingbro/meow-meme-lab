@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>喵梗製造所｜貓咪梗圖圖庫 ＆ 即時改字產生器</title>
+  <meta name="description" content="精選台灣日常貓咪梗圖圖庫與即時改字產生器，支援搜尋分類、按讚收藏、隨機抽梗、上傳自家貓照與高清 PNG 下載。" />
+  <meta property="og:title" content="喵梗製造所｜貓咪梗圖圖庫 ＆ 即時改字產生器" />
+  <meta property="og:description" content="精選台灣日常貓咪梗圖與免費線上梗圖製造機，支援一鍵改字、隨機抽梗與高清 PNG 匯出。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/cat_monday.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23EA580C'/%3E%3Cpath d='M32 16c1.6 0 3.2.2 4.8.6 4.2-4.8 12-6.8 15.3-5.4 3.3 1.4-1 16.7-1 16.7 1.3 2.5 2.4 5.3 2.4 8.2C53.5 46.8 43.9 54 32 54S10.5 46.8 10.5 36.1c0-3 1.2-5.7 2.4-8.2 0 0-4.5-15.3-1.2-16.7 3.3-1.4 11.2.6 15.5 5.3A21 21 0 0 1 32 16Z' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='35' r='2.5' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='35' r='2.5' fill='%23FFFFFF'/%3E%3Cpath d='M29 41h6l-3 3.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #F7F6F3;
+      --content: #ECEAE4;
+      --card: #FFFFFF;
+      --border: #E4E1DA;
+      --foreground: #18181B;
+      --muted-foreground: #686660;
+      --placeholder: #9C9991;
+      --primary: #EA580C;
+      --primary-foreground: #FFFFFF;
+      --error: #DC2626;
+    }
+
+    html[data-theme="dark"] {
+      --background: #111214;
+      --content: #1D1F23;
+      --card: #181A1E;
+      --border: #2B2E35;
+      --foreground: #F4F4F5;
+      --muted-foreground: #A1A1AA;
+      --placeholder: #71717A;
+      --primary: #FB923C;
+      --primary-foreground: #111214;
+      --error: #F87171;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .meme-card {
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .meme-card:hover {
+      transform: translateY(-3px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  </style>
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem("meow_meme_theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+            <path d="M8 14v.5"/><path d="M16 14v.5"/>
+            <path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight truncate">喵梗製造所</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">貓咪梗圖圖庫 ＆ 即時改字產生器</p>
+        </div>
+      </div>
+
+      <!-- Primary View Tabs -->
+      <nav aria-label="主導覽" class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] shrink-0">
+        <button id="tab-gallery" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          梗圖圖庫
+        </button>
+        <button id="tab-studio" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          梗圖製造機
+        </button>
+      </nav>
+
+      <!-- Right Controls: Random Gacha & Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-random-gacha" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>
+          </svg>
+          隨機抽一張
+        </button>
+        <button id="btn-theme-toggle" type="button" aria-label="切換深淺色主題" class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ==================== VIEW 1: GALLERY ==================== -->
+    <section id="view-gallery" class="space-y-5">
+
+      <!-- Search & Sort Toolbar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜尋梗圖：補班、罐罐、下班、404、已讀..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] transition-colors"
+          />
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <button id="btn-random-gacha-mobile" type="button" class="sm:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer">
+            隨機抽一張
+          </button>
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-xs text-[var(--muted-foreground)] hidden sm:inline">排序</label>
+            <select id="sort-select" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] cursor-pointer">
+              <option value="popular">笑死最多</option>
+              <option value="newest">最新上架</option>
+              <option value="default">精選順序</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Strip -->
+      <div class="flex items-center justify-between gap-3">
+        <div id="category-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 min-w-0"></div>
+        <span id="result-count" class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0 hidden md:inline"></span>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="meme-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-16 text-center rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <p class="text-base font-semibold">找不到符合條件的貓咪梗圖</p>
+        <p class="text-xs text-[var(--muted-foreground)]">試試看別的關鍵字，或直接進製造機自己做一張！</p>
+        <div class="pt-1 flex items-center justify-center gap-2">
+          <button id="btn-reset-filter" type="button" class="px-4 py-2 rounded-xl border border-[var(--border)] text-xs font-semibold hover:bg-[var(--content)] cursor-pointer">
+            清除篩選
+          </button>
+          <button id="btn-empty-create" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+            去梗圖製造機
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MEME STUDIO ==================== -->
+    <section id="view-studio" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Live Canvas Preview -->
+        <div class="lg:col-span-6 lg:sticky lg:top-24 space-y-3">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 sm:p-4 shadow-sm">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold">即時預覽</span>
+                <span class="text-xs text-[var(--muted-foreground)]">800 × 800 PNG</span>
+              </div>
+              <button id="studio-random-idea" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                </svg>
+                隨機塞一個梗
+              </button>
+            </div>
+
+            <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-[var(--content)] flex items-center justify-center">
+              <canvas id="studio-canvas" width="800" height="800" class="w-full h-full object-contain block"></canvas>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-4">
+              <button id="studio-download" type="button" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                下載 PNG
+              </button>
+              <button id="studio-copy" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition-colors cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                複製圖片
+              </button>
+              <button id="studio-publish" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold transition-colors cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14"/><path d="M5 12h14"/>
+                </svg>
+                收進圖庫
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Controls -->
+        <div class="lg:col-span-6 space-y-4">
+
+          <!-- Template Picker -->
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold">1. 選擇貓咪底圖</h2>
+              <label for="upload-photo" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+                </svg>
+                上傳自家貓照
+                <input id="upload-photo" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="template-picker" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Caption Inputs -->
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5">
+            <h2 class="text-sm font-bold">2. 填寫梗圖文字</h2>
+            <div class="space-y-1.5">
+              <label for="input-top-text" class="block text-xs font-medium text-[var(--muted-foreground)]">上方文字（可按 Enter 換行）</label>
+              <textarea id="input-top-text" rows="2" placeholder="例如：禮拜一早上的我" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
+            </div>
+            <div class="space-y-1.5">
+              <label for="input-bottom-text" class="block text-xs font-medium text-[var(--muted-foreground)]">下方文字（可按 Enter 換行）</label>
+              <textarea id="input-bottom-text" rows="2" placeholder="例如：靈魂還在床上，肉體先來打卡" class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Style & Typography Options -->
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+            <h2 class="text-sm font-bold">3. 排版風格與角標</h2>
+
+            <!-- Layout Mode -->
+            <div class="space-y-1.5">
+              <span class="block text-xs font-medium text-[var(--muted-foreground)]">文字樣式</span>
+              <div id="layout-mode-group" class="grid grid-cols-3 gap-2">
+                <button type="button" data-layout="classic" class="layout-btn px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer">經典白字黑邊</button>
+                <button type="button" data-layout="topbar" class="layout-btn px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer">上方白底標題</button>
+                <button type="button" data-layout="subtitle" class="layout-btn px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer">電影字幕條</button>
+              </div>
+            </div>
+
+            <!-- Font Size & Text Color -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="input-font-size" class="font-medium text-[var(--muted-foreground)]">字體大小</label>
+                  <span id="font-size-readout" class="font-mono tabular-nums font-semibold">56px</span>
+                </div>
+                <input id="input-font-size" type="range" min="32" max="80" value="56" class="w-full accent-[var(--primary)] cursor-pointer" />
+              </div>
+
+              <div class="space-y-1.5">
+                <span class="block text-xs font-medium text-[var(--muted-foreground)]">文字顏色</span>
+                <div id="color-picker-group" class="flex items-center gap-2 pt-0.5">
+                  <button type="button" data-color="#FFFFFF" aria-label="白色" class="color-btn w-7 h-7 rounded-full border-2 cursor-pointer" style="background:#FFFFFF"></button>
+                  <button type="button" data-color="#FDE047" aria-label="亮黃色" class="color-btn w-7 h-7 rounded-full border-2 cursor-pointer" style="background:#FDE047"></button>
+                  <button type="button" data-color="#FB923C" aria-label="亮橘色" class="color-btn w-7 h-7 rounded-full border-2 cursor-pointer" style="background:#FB923C"></button>
+                  <button type="button" data-color="#38BDF8" aria-label="天藍色" class="color-btn w-7 h-7 rounded-full border-2 cursor-pointer" style="background:#38BDF8"></button>
+                  <button type="button" data-color="#111111" aria-label="純黑色" class="color-btn w-7 h-7 rounded-full border-2 cursor-pointer" style="background:#111111"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stamp Sticker -->
+            <div class="space-y-1.5">
+              <span class="block text-xs font-medium text-[var(--muted-foreground)]">右上角搞笑印章</span>
+              <div id="stamp-group" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+    <span>喵梗製造所 · 原創貓咪梗圖圖庫與免費線上產生器</span>
+    <span>所有自創梗圖與收藏皆保存於你的瀏覽器本機</span>
+  </footer>
+
+  <!-- ==================== LIGHTBOX / GACHA MODAL ==================== -->
+  <div id="meme-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="animate-pop w-full max-w-lg rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div class="min-w-0">
+          <h3 id="modal-title" class="text-sm font-bold truncate">梗圖預覽</h3>
+          <p id="modal-meta" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+        </div>
+        <button id="modal-close" type="button" aria-label="關閉視窗" class="p-1.5 rounded-lg hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 bg-[var(--background)]">
+        <div class="w-full aspect-square rounded-xl overflow-hidden bg-[var(--content)]">
+          <canvas id="modal-canvas" width="800" height="800" class="w-full h-full object-contain block"></canvas>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="modal-next-random" type="button" class="hidden px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+            再抽一張
+          </button>
+          <button id="modal-copy-text" type="button" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+            複製文案
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-remix" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer">
+            拿去改字
+          </button>
+          <button id="modal-download" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">
+            下載 PNG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg"></div>
+  </div>
+
+  <script>
+    // ==================== ORIGINAL CAT TEMPLATES ====================
+    const TEMPLATES = [
+      { id: "monday", name: "眼神死上班橘貓", mood: "社畜厭世", src: "./assets/cat_monday.jpg" },
+      { id: "shocked", name: "震驚瞪眼英短", mood: "不可置信", src: "./assets/cat_shocked.jpg" },
+      { id: "judging", name: "鄙視斜眼賓士", mood: "冷眼看你", src: "./assets/cat_judging.jpg" },
+      { id: "screaming", name: "崩潰尖叫橘白", mood: "情緒爆發", src: "./assets/cat_screaming.jpg" },
+      { id: "smug", name: "墨鏡得意大佬", mood: "自信滿滿", src: "./assets/cat_smug.jpg" },
+      { id: "blank", name: "吐舌當機三花", mood: "大腦空白", src: "./assets/cat_blank.jpg" }
+    ];
+
+    const INITIAL_MEMES = [
+      {
+        id: "m1",
+        templateId: "monday",
+        title: "週一靈魂出竅",
+        topText: "才剛坐下喝一口咖啡",
+        bottomText: "老闆：這個急件五點前給我",
+        category: "社畜日常",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 52,
+        stamp: "眼神死",
+        likes: 428,
+        createdAt: 12
+      },
+      {
+        id: "m2",
+        templateId: "shocked",
+        title: "補班震撼彈",
+        topText: "你剛剛說什麼？！",
+        bottomText: "這禮拜六要補班？！",
+        category: "崩潰現場",
+        layout: "classic",
+        color: "#FDE047",
+        fontSize: 58,
+        stamp: "？？？",
+        likes: 612,
+        createdAt: 11
+      },
+      {
+        id: "m3",
+        templateId: "judging",
+        title: "已讀不回監視器",
+        topText: "我就靜靜看著你",
+        bottomText: "裝作沒看到剛剛那條訊息",
+        category: "已讀不回",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 52,
+        stamp: "已讀",
+        likes: 539,
+        createdAt: 10
+      },
+      {
+        id: "m4",
+        templateId: "screaming",
+        title: "碗底見白警報",
+        topText: "奴才！罐罐呢！！",
+        bottomText: "碗的中間已經看到白白的了！",
+        category: "吃貨本色",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 52,
+        stamp: "罐罐呢",
+        likes: 705,
+        createdAt: 9
+      },
+      {
+        id: "m5",
+        templateId: "smug",
+        title: "準時打卡大師",
+        topText: "18:00 準時關電腦的我",
+        bottomText: "誰也別想留住自由的靈魂",
+        category: "社畜日常",
+        layout: "topbar",
+        color: "#FFFFFF",
+        fontSize: 50,
+        stamp: "準時下班",
+        likes: 486,
+        createdAt: 8
+      },
+      {
+        id: "m6",
+        templateId: "blank",
+        title: "大腦記憶體不足",
+        topText: "剛走進廚房想拿東西",
+        bottomText: "大腦 404 Not Found",
+        category: "裝傻擺爛",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 54,
+        stamp: "404",
+        likes: 591,
+        createdAt: 7
+      },
+      {
+        id: "m7",
+        templateId: "shocked",
+        title: "月底帳戶實況",
+        topText: "月底打開網銀看餘額",
+        bottomText: "這數字是開玩笑的吧",
+        category: "崩潰現場",
+        layout: "topbar",
+        color: "#FFFFFF",
+        fontSize: 52,
+        stamp: "笑死",
+        likes: 644,
+        createdAt: 6
+      },
+      {
+        id: "m8",
+        templateId: "monday",
+        title: "無效會議輪迴",
+        topText: "開會開了整整兩小時",
+        bottomText: "結論：下次再開會討論",
+        category: "社畜日常",
+        layout: "subtitle",
+        color: "#FDE047",
+        fontSize: 48,
+        stamp: "",
+        likes: 517,
+        createdAt: 5
+      },
+      {
+        id: "m9",
+        templateId: "smug",
+        title: "明天再減肥協會",
+        topText: "減肥永遠從明天開始",
+        bottomText: "今天先點鹹酥雞壓壓驚",
+        category: "吃貨本色",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 52,
+        stamp: "真香",
+        likes: 463,
+        createdAt: 4
+      },
+      {
+        id: "m10",
+        templateId: "blank",
+        title: "睡前五分鐘陷阱",
+        topText: "說好只滑五分鐘手機",
+        bottomText: "回過神已經凌晨三點半",
+        category: "裝傻擺爛",
+        layout: "classic",
+        color: "#FDE047",
+        fontSize: 52,
+        stamp: "",
+        likes: 678,
+        createdAt: 3
+      },
+      {
+        id: "m11",
+        templateId: "judging",
+        title: "敷衍大師",
+        topText: "朋友說「我快到了」",
+        bottomText: "其實他才剛起床刷牙",
+        category: "已讀不回",
+        layout: "topbar",
+        color: "#FFFFFF",
+        fontSize: 50,
+        stamp: "笑死",
+        likes: 392,
+        createdAt: 2
+      },
+      {
+        id: "m12",
+        templateId: "screaming",
+        title: "分離焦慮影帝",
+        topText: "奴才只是去倒垃圾三分鐘",
+        bottomText: "你是不是不要我了！！",
+        category: "崩潰現場",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 50,
+        stamp: "喵？",
+        likes: 554,
+        createdAt: 1
+      }
+    ];
+
+    const RANDOM_IDEAS = [
+      { templateId: "monday", top: "禮拜五 17:59 的我", bottom: "VS 禮拜一 08:59 的我", stamp: "眼神死" },
+      { templateId: "shocked", top: "等一下！", bottom: "今天已經月底了？！", stamp: "？？？" },
+      { templateId: "judging", top: "你確定要這樣寫程式？", bottom: "行，出事別叫我救火", stamp: "笑死" },
+      { templateId: "screaming", top: "誰把我的布丁吃掉了！！", bottom: "出來面對！！", stamp: "罐罐呢" },
+      { templateId: "smug", top: "提早把工作做完", bottom: "剩下的時間合法摸魚", stamp: "準時下班" },
+      { templateId: "blank", top: "聽完一整串需求說明", bottom: "請問剛才第一句說什麼？", stamp: "404" },
+      { templateId: "judging", top: "「有空再約吃飯啊」", bottom: "翻譯：明年見", stamp: "已讀" },
+      { templateId: "screaming", top: "鬧鐘響了五次", bottom: "再讓我睡五分鐘就好！！", stamp: "" }
+    ];
+
+    const STAMPS = ["", "笑死", "404", "？？？", "已讀", "眼神死", "罐罐呢", "準時下班", "真香"];
+    const CATEGORIES = ["全部", "社畜日常", "崩潰現場", "已讀不回", "吃貨本色", "裝傻擺爛", "我的創作", "已收藏"];
+
+    // ==================== THEME TOGGLE ====================
+    function syncThemeIcons() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("icon-sun").classList.toggle("hidden", !isDark);
+      document.getElementById("icon-moon").classList.toggle("hidden", isDark);
+    }
+
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("meow_meme_theme", next); } catch {}
+      syncThemeIcons();
+    });
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = "meow_meme_lab_v1";
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { likes: {}, liked: {}, bookmarks: {}, customMemes: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          likes: parsed.likes || {},
+          liked: parsed.liked || {},
+          bookmarks: parsed.bookmarks || {},
+          customMemes: Array.isArray(parsed.customMemes) ? parsed.customMemes : []
+        };
+      } catch {
+        return { likes: {}, liked: {}, bookmarks: {}, customMemes: [] };
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          likes: state.likes,
+          liked: state.liked,
+          bookmarks: state.bookmarks,
+          customMemes: state.customMemes
+        }));
+      } catch {}
+    }
+
+    const saved = loadSavedState();
+    const state = {
+      activeTab: "gallery",
+      category: "全部",
+      search: "",
+      sort: "popular",
+      likes: saved.likes,
+      liked: saved.liked,
+      bookmarks: saved.bookmarks,
+      customMemes: saved.customMemes,
+      modalMeme: null,
+      modalIsRandom: false,
+      studio: {
+        templateId: "monday",
+        customImageSrc: null,
+        topText: "才剛坐下喝一口咖啡",
+        bottomText: "老闆：這個急件五點前給我",
+        layout: "classic",
+        color: "#FFFFFF",
+        fontSize: 54,
+        stamp: "眼神死"
+      }
+    };
+
+    const imageCache = new Map();
+    function loadImage(src) {
+      if (imageCache.has(src)) return Promise.resolve(imageCache.get(src));
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          imageCache.set(src, img);
+          resolve(img);
+        };
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function getAllMemes() {
+      return [...state.customMemes, ...INITIAL_MEMES].map(m => ({
+        ...m,
+        currentLikes: (state.likes[m.id] ?? m.likes)
+      }));
+    }
+
+    // ==================== CANVAS RENDERER ====================
+    function wrapLines(ctx, text, maxWidth) {
+      if (!text || !text.trim()) return [];
+      const paragraphs = text.split("\n");
+      const lines = [];
+      for (const para of paragraphs) {
+        if (!para.trim()) {
+          lines.push("");
+          continue;
+        }
+        let current = "";
+        for (const ch of para) {
+          const test = current + ch;
+          if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+            lines.push(current);
+            current = ch;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+      }
+      return lines;
+    }
+
+    async function renderMemeToCanvas(canvas, cfg) {
+      const ctx = canvas.getContext("2d");
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const W = 800;
+      const H = 800;
+      const imgSrc = cfg.customImageSrc || (TEMPLATES.find(t => t.id === cfg.templateId) || TEMPLATES[0]).src;
+
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.scale(cw / W, ch / H);
+
+      ctx.fillStyle = "#18181b";
+      ctx.fillRect(0, 0, W, H);
+
+      let img;
+      try {
+        img = await loadImage(imgSrc);
+      } catch {
+        ctx.restore();
+        return;
+      }
+
+      const fontFamily = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif';
+      const fontSize = Number(cfg.fontSize) || 54;
+      const lineHeight = Math.round(fontSize * 1.24);
+      const padX = 44;
+      const maxWidth = W - padX * 2;
+      let computedBarHeight = 0;
+
+      if (cfg.layout === "topbar") {
+        ctx.font = `900 ${Math.round(fontSize * 0.86)}px ${fontFamily}`;
+        const combinedTop = [cfg.topText, cfg.bottomText].filter(Boolean).join("\n");
+        const barLines = wrapLines(ctx, combinedTop, maxWidth);
+        const barLineH = Math.round(fontSize * 1.12);
+        const barHeight = Math.max(118, Math.min(260, barLines.length * barLineH + 46));
+        computedBarHeight = barHeight;
+
+        const photoY = barHeight;
+        const photoH = H - barHeight;
+        drawCoverImage(ctx, img, 0, photoY, W, photoH);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, W, barHeight);
+        ctx.fillStyle = "#E5E7EB";
+        ctx.fillRect(0, barHeight - 2, W, 2);
+
+        ctx.fillStyle = cfg.color === "#FFFFFF" ? "#111111" : cfg.color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const startY = barHeight / 2 - ((barLines.length - 1) * barLineH) / 2;
+        barLines.forEach((line, idx) => {
+          ctx.fillText(line, W / 2, startY + idx * barLineH);
+        });
+      } else {
+        drawCoverImage(ctx, img, 0, 0, W, H);
+
+        ctx.font = `900 ${fontSize}px ${fontFamily}`;
+        ctx.textAlign = "center";
+        ctx.lineJoin = "round";
+        ctx.miterLimit = 2;
+
+        const topLines = wrapLines(ctx, cfg.topText, maxWidth);
+        const bottomLines = wrapLines(ctx, cfg.bottomText, maxWidth);
+
+        if (cfg.layout === "subtitle") {
+          const grad = ctx.createLinearGradient(0, H * 0.58, 0, H);
+          grad.addColorStop(0, "rgba(0,0,0,0)");
+          grad.addColorStop(1, "rgba(0,0,0,0.72)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, H * 0.58, W, H * 0.42);
+
+          const subSize = Math.round(fontSize * 0.78);
+          const subLineH = Math.round(subSize * 1.38);
+          ctx.font = `700 ${subSize}px ${fontFamily}`;
+          const allLines = [...topLines, ...bottomLines];
+          const baseY = H - 36 - (allLines.length - 1) * subLineH;
+
+          allLines.forEach((line, i) => {
+            const y = baseY + i * subLineH;
+            const tw = ctx.measureText(line).width;
+            ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+            roundRect(ctx, W / 2 - tw / 2 - 18, y - subSize * 0.72, tw + 36, subSize * 1.36, 10);
+            ctx.fill();
+            ctx.fillStyle = cfg.color || "#FDE047";
+            ctx.textBaseline = "middle";
+            ctx.fillText(line, W / 2, y);
+          });
+        } else {
+          const strokeWidth = Math.max(7, Math.round(fontSize * 0.17));
+          ctx.lineWidth = strokeWidth;
+          ctx.strokeStyle = cfg.color === "#111111" ? "#FFFFFF" : "#000000";
+          ctx.fillStyle = cfg.color || "#FFFFFF";
+
+          ctx.textBaseline = "top";
+          topLines.forEach((line, i) => {
+            const y = 30 + i * lineHeight;
+            ctx.strokeText(line, W / 2, y);
+            ctx.fillText(line, W / 2, y);
+          });
+
+          ctx.textBaseline = "bottom";
+          bottomLines.forEach((line, i) => {
+            const y = H - 30 - (bottomLines.length - 1 - i) * lineHeight;
+            ctx.strokeText(line, W / 2, y);
+            ctx.fillText(line, W / 2, y);
+          });
+        }
+      }
+
+      if (cfg.stamp && cfg.stamp.trim()) {
+        ctx.save();
+        const stampY = cfg.layout === "topbar" ? computedBarHeight + 56 : 122;
+        ctx.translate(W - 96, stampY);
+        ctx.rotate(0.14);
+        ctx.font = `900 30px ${fontFamily}`;
+        const label = cfg.stamp.trim();
+        const w = Math.max(108, ctx.measureText(label).width + 34);
+        const h = 52;
+        ctx.fillStyle = "#EF4444";
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 5;
+        roundRect(ctx, -w / 2, -h / 2, w, h, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, 0, 1);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function downloadMemePNG(memeCfg, filename = "meow-meme.png") {
+      const offscreen = document.createElement("canvas");
+      offscreen.width = 800;
+      offscreen.height = 800;
+      await renderMemeToCanvas(offscreen, memeCfg);
+      const url = offscreen.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("已下載高清 PNG 梗圖！");
+    }
+
+    // ==================== TOAST ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      const txt = document.getElementById("toast-msg");
+      txt.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+      const galleryEl = document.getElementById("view-gallery");
+      const studioEl = document.getElementById("view-studio");
+      const btnGallery = document.getElementById("tab-gallery");
+      const btnStudio = document.getElementById("tab-studio");
+
+      if (tab === "gallery") {
+        galleryEl.classList.remove("hidden");
+        studioEl.classList.add("hidden");
+        btnGallery.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer";
+        btnStudio.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer";
+        renderGallery();
+      } else {
+        galleryEl.classList.add("hidden");
+        studioEl.classList.remove("hidden");
+        btnStudio.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer";
+        btnGallery.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer";
+        syncStudioControls();
+        updateStudioPreview();
+      }
+    }
+
+    // ==================== GALLERY RENDERING ====================
+    function renderCategoryStrip() {
+      const strip = document.getElementById("category-strip");
+      strip.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const active = state.category === cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active
+          ? "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] whitespace-nowrap transition-colors cursor-pointer shrink-0"
+          : "px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] whitespace-nowrap transition-colors cursor-pointer shrink-0";
+        let label = cat;
+        if (cat === "已收藏") {
+          const count = Object.values(state.bookmarks).filter(Boolean).length;
+          label = count > 0 ? `已收藏 (${count})` : "已收藏";
+        } else if (cat === "我的創作" && state.customMemes.length > 0) {
+          label = `我的創作 (${state.customMemes.length})`;
+        }
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          renderCategoryStrip();
+          renderGallery();
+        });
+        strip.appendChild(btn);
+      });
+    }
+
+    function getFilteredMemes() {
+      const q = state.search.trim().toLowerCase();
+      let list = getAllMemes().filter(m => {
+        if (state.category === "已收藏" && !state.bookmarks[m.id]) return false;
+        if (state.category === "我的創作" && !m.isCustom) return false;
+        if (state.category !== "全部" && state.category !== "已收藏" && state.category !== "我的創作") {
+          if (m.category !== state.category) return false;
+        }
+        if (q) {
+          const hay = `${m.title} ${m.topText} ${m.bottomText} ${m.category} ${m.stamp || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "popular") {
+        list.sort((a, b) => b.currentLikes - a.currentLikes);
+      } else if (state.sort === "newest") {
+        list.sort((a, b) => b.createdAt - a.createdAt);
+      }
+      return list;
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("meme-grid");
+      const empty = document.getElementById("empty-state");
+      const countEl = document.getElementById("result-count");
+      const memes = getFilteredMemes();
+
+      countEl.textContent = `共 ${memes.length} 張梗圖`;
+      grid.innerHTML = "";
+
+      if (memes.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      memes.forEach(meme => {
+        const isLiked = !!state.liked[meme.id];
+        const isBookmarked = !!state.bookmarks[meme.id];
+
+        const card = document.createElement("article");
+        card.className = "meme-card rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col shadow-sm";
+
+        const mediaBtn = document.createElement("button");
+        mediaBtn.type = "button";
+        mediaBtn.className = "relative w-full aspect-square bg-[var(--content)] block overflow-hidden cursor-pointer group text-left p-0 border-0";
+        mediaBtn.setAttribute("aria-label", `放大預覽：${meme.title}`);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 560;
+        canvas.height = 560;
+        canvas.className = "w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]";
+        mediaBtn.appendChild(canvas);
+
+        renderMemeToCanvas(canvas, meme);
+
+        mediaBtn.addEventListener("click", () => openModal(meme, false));
+        card.appendChild(mediaBtn);
+
+        const body = document.createElement("div");
+        body.className = "p-3.5 flex flex-col gap-2.5 flex-1 justify-between";
+
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex items-start justify-between gap-2";
+        headerRow.innerHTML = `
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold truncate">${escapeHtml(meme.title)}</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(meme.category)}</span>
+          </div>
+          ${meme.isCustom ? `<button type="button" data-delete="${meme.id}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] px-1.5 py-0.5 rounded cursor-pointer" title="刪除自創梗圖">刪除</button>` : ""}
+        `;
+        body.appendChild(headerRow);
+
+        if (meme.isCustom) {
+          const delBtn = headerRow.querySelector("[data-delete]");
+          if (delBtn) {
+            delBtn.addEventListener("click", () => {
+              state.customMemes = state.customMemes.filter(c => c.id !== meme.id);
+              persistState();
+              renderCategoryStrip();
+              renderGallery();
+              showToast("已刪除自創梗圖");
+            });
+          }
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "flex items-center justify-between gap-1.5 pt-2 border-t border-[var(--border)]";
+
+        const leftGrp = document.createElement("div");
+        leftGrp.className = "flex items-center gap-1.5";
+
+        const likeBtn = document.createElement("button");
+        likeBtn.type = "button";
+        likeBtn.className = isLiked
+          ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] text-xs font-semibold cursor-pointer transition-colors"
+          : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-medium cursor-pointer transition-colors";
+        likeBtn.innerHTML = `<span>笑死</span><span class="font-mono tabular-nums">${meme.currentLikes}</span>`;
+        likeBtn.addEventListener("click", () => {
+          const currentlyLiked = !!state.liked[meme.id];
+          state.liked[meme.id] = !currentlyLiked;
+          state.likes[meme.id] = meme.currentLikes + (currentlyLiked ? -1 : 1);
+          persistState();
+          renderGallery();
+        });
+
+        const bmBtn = document.createElement("button");
+        bmBtn.type = "button";
+        bmBtn.setAttribute("aria-label", isBookmarked ? "取消收藏" : "收藏梗圖");
+        bmBtn.className = isBookmarked
+          ? "p-1.5 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] cursor-pointer transition-colors"
+          : "p-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition-colors";
+        bmBtn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isBookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`;
+        bmBtn.addEventListener("click", () => {
+          state.bookmarks[meme.id] = !state.bookmarks[meme.id];
+          persistState();
+          renderCategoryStrip();
+          renderGallery();
+          showToast(state.bookmarks[meme.id] ? "已加入收藏！" : "已取消收藏");
+        });
+
+        leftGrp.appendChild(likeBtn);
+        leftGrp.appendChild(bmBtn);
+
+        const rightGrp = document.createElement("div");
+        rightGrp.className = "flex items-center gap-1.5";
+
+        const remixBtn = document.createElement("button");
+        remixBtn.type = "button";
+        remixBtn.className = "px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition-colors";
+        remixBtn.textContent = "改字";
+        remixBtn.addEventListener("click", () => remixMemeInStudio(meme));
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.setAttribute("aria-label", "下載 PNG");
+        dlBtn.className = "p-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer transition-opacity";
+        dlBtn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`;
+        dlBtn.addEventListener("click", () => downloadMemePNG(meme, `${meme.title}.png`));
+
+        rightGrp.appendChild(remixBtn);
+        rightGrp.appendChild(dlBtn);
+
+        actions.appendChild(leftGrp);
+        actions.appendChild(rightGrp);
+        body.appendChild(actions);
+
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== STUDIO ====================
+    function remixMemeInStudio(meme) {
+      state.studio = {
+        templateId: meme.templateId || "monday",
+        customImageSrc: meme.customImageSrc || null,
+        topText: meme.topText || "",
+        bottomText: meme.bottomText || "",
+        layout: meme.layout || "classic",
+        color: meme.color || "#FFFFFF",
+        fontSize: meme.fontSize || 54,
+        stamp: meme.stamp || ""
+      };
+      closeModal();
+      setActiveTab("studio");
+      showToast("已載入這張貓咪梗圖，開始改字吧！");
+    }
+
+    function renderTemplatePicker() {
+      const container = document.getElementById("template-picker");
+      container.innerHTML = "";
+      TEMPLATES.forEach(tpl => {
+        const selected = !state.studio.customImageSrc && state.studio.templateId === tpl.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = selected
+          ? "group rounded-xl overflow-hidden border-2 border-[var(--primary)] bg-[var(--background)] text-left cursor-pointer transition-all"
+          : "group rounded-xl overflow-hidden border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] text-left cursor-pointer transition-all";
+        btn.innerHTML = `
+          <div class="aspect-square w-full overflow-hidden bg-[var(--content)]">
+            <img src="${tpl.src}" alt="${tpl.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+          </div>
+          <div class="px-2 py-1.5">
+            <div class="text-xs font-semibold truncate">${tpl.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${tpl.mood}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          state.studio.templateId = tpl.id;
+          state.studio.customImageSrc = null;
+          renderTemplatePicker();
+          updateStudioPreview();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderStampPicker() {
+      const group = document.getElementById("stamp-group");
+      group.innerHTML = "";
+      STAMPS.forEach(st => {
+        const active = state.studio.stamp === st;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition-colors"
+          : "px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition-colors";
+        btn.textContent = st || "無印章";
+        btn.addEventListener("click", () => {
+          state.studio.stamp = st;
+          renderStampPicker();
+          updateStudioPreview();
+        });
+        group.appendChild(btn);
+      });
+    }
+
+    function syncStudioControls() {
+      document.getElementById("input-top-text").value = state.studio.topText;
+      document.getElementById("input-bottom-text").value = state.studio.bottomText;
+      document.getElementById("input-font-size").value = state.studio.fontSize;
+      document.getElementById("font-size-readout").textContent = `${state.studio.fontSize}px`;
+
+      document.querySelectorAll(".layout-btn").forEach(btn => {
+        const active = btn.dataset.layout === state.studio.layout;
+        btn.className = active
+          ? "layout-btn px-3 py-2 rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold transition-colors cursor-pointer"
+          : "layout-btn px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-semibold transition-colors cursor-pointer";
+      });
+
+      document.querySelectorAll(".color-btn").forEach(btn => {
+        const active = btn.dataset.color.toUpperCase() === state.studio.color.toUpperCase();
+        btn.style.outline = active ? "2px solid var(--primary)" : "none";
+        btn.style.outlineOffset = "2px";
+        btn.style.borderColor = active ? "var(--background)" : "var(--border)";
+      });
+
+      renderTemplatePicker();
+      renderStampPicker();
+    }
+
+    function updateStudioPreview() {
+      const canvas = document.getElementById("studio-canvas");
+      renderMemeToCanvas(canvas, state.studio);
+    }
+
+    // ==================== LIGHTBOX / RANDOM GACHA MODAL ====================
+    function openModal(meme, isRandom = false) {
+      state.modalMeme = meme;
+      state.modalIsRandom = isRandom;
+      const modal = document.getElementById("meme-modal");
+      document.getElementById("modal-title").textContent = isRandom ? `隨機抽中：${meme.title}` : meme.title;
+      document.getElementById("modal-meta").textContent = `${meme.category} · ${meme.currentLikes ?? meme.likes} 人笑死`;
+      document.getElementById("modal-next-random").classList.toggle("hidden", !isRandom);
+
+      const canvas = document.getElementById("modal-canvas");
+      renderMemeToCanvas(canvas, meme);
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("meme-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openRandomGacha() {
+      const all = getAllMemes();
+      const pool = state.modalMeme && all.length > 1
+        ? all.filter(m => m.id !== state.modalMeme.id)
+        : all;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      openModal(picked, true);
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.getElementById("tab-gallery").addEventListener("click", () => setActiveTab("gallery"));
+    document.getElementById("tab-studio").addEventListener("click", () => setActiveTab("studio"));
+    document.getElementById("btn-random-gacha").addEventListener("click", openRandomGacha);
+    document.getElementById("btn-random-gacha-mobile").addEventListener("click", openRandomGacha);
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderGallery();
+    });
+
+    document.getElementById("sort-select").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderGallery();
+    });
+
+    document.getElementById("btn-reset-filter").addEventListener("click", () => {
+      state.category = "全部";
+      state.search = "";
+      document.getElementById("search-input").value = "";
+      renderCategoryStrip();
+      renderGallery();
+    });
+
+    document.getElementById("btn-empty-create").addEventListener("click", () => setActiveTab("studio"));
+
+    document.getElementById("input-top-text").addEventListener("input", e => {
+      state.studio.topText = e.target.value;
+      updateStudioPreview();
+    });
+
+    document.getElementById("input-bottom-text").addEventListener("input", e => {
+      state.studio.bottomText = e.target.value;
+      updateStudioPreview();
+    });
+
+    document.getElementById("input-font-size").addEventListener("input", e => {
+      state.studio.fontSize = Number(e.target.value);
+      document.getElementById("font-size-readout").textContent = `${state.studio.fontSize}px`;
+      updateStudioPreview();
+    });
+
+    document.querySelectorAll(".layout-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.studio.layout = btn.dataset.layout;
+        syncStudioControls();
+        updateStudioPreview();
+      });
+    });
+
+    document.querySelectorAll(".color-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.studio.color = btn.dataset.color;
+        syncStudioControls();
+        updateStudioPreview();
+      });
+    });
+
+    document.getElementById("upload-photo").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.studio.customImageSrc = ev.target.result;
+        renderTemplatePicker();
+        updateStudioPreview();
+        showToast("已載入你上傳的貓照！");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("studio-random-idea").addEventListener("click", () => {
+      const idea = RANDOM_IDEAS[Math.floor(Math.random() * RANDOM_IDEAS.length)];
+      state.studio.templateId = idea.templateId;
+      state.studio.customImageSrc = null;
+      state.studio.topText = idea.top;
+      state.studio.bottomText = idea.bottom;
+      state.studio.stamp = idea.stamp;
+      syncStudioControls();
+      updateStudioPreview();
+      showToast("已換上新梗！");
+    });
+
+    document.getElementById("studio-download").addEventListener("click", () => {
+      downloadMemePNG(state.studio, `meow-meme-${Date.now()}.png`);
+    });
+
+    document.getElementById("studio-copy").addEventListener("click", async () => {
+      const canvas = document.getElementById("studio-canvas");
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (navigator.clipboard && window.ClipboardItem && blob) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToast("已複製 PNG 圖片到剪貼簿！");
+          return;
+        }
+      } catch {}
+      showToast("此瀏覽器環境不支援直接複製圖片，請點「下載 PNG」");
+    });
+
+    document.getElementById("studio-publish").addEventListener("click", () => {
+      const titleText = (state.studio.topText || state.studio.bottomText || "我的原創貓梗").replace(/\n/g, " ").slice(0, 14);
+      const newMeme = {
+        id: `custom_${Date.now()}`,
+        templateId: state.studio.templateId,
+        customImageSrc: state.studio.customImageSrc,
+        title: titleText,
+        topText: state.studio.topText,
+        bottomText: state.studio.bottomText,
+        category: "我的創作",
+        layout: state.studio.layout,
+        color: state.studio.color,
+        fontSize: state.studio.fontSize,
+        stamp: state.studio.stamp,
+        likes: 1,
+        createdAt: Date.now(),
+        isCustom: true
+      };
+      state.customMemes.unshift(newMeme);
+      state.liked[newMeme.id] = true;
+      state.likes[newMeme.id] = 1;
+      persistState();
+      state.category = "我的創作";
+      renderCategoryStrip();
+      setActiveTab("gallery");
+      showToast("已收進圖庫的「我的創作」！");
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("meme-modal").addEventListener("click", e => {
+      if (e.target.id === "meme-modal") closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+    document.getElementById("modal-next-random").addEventListener("click", openRandomGacha);
+    document.getElementById("modal-remix").addEventListener("click", () => {
+      if (state.modalMeme) remixMemeInStudio(state.modalMeme);
+    });
+    document.getElementById("modal-download").addEventListener("click", () => {
+      if (state.modalMeme) downloadMemePNG(state.modalMeme, `${state.modalMeme.title}.png`);
+    });
+    document.getElementById("modal-copy-text").addEventListener("click", async () => {
+      if (!state.modalMeme) return;
+      const text = [state.modalMeme.topText, state.modalMeme.bottomText].filter(Boolean).join(" / ");
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製梗圖文案！");
+      } catch {
+        showToast(`文案：${text}`);
+      }
+    });
+
+    // ==================== INIT ====================
+    syncThemeIcons();
+    renderCategoryStrip();
+    setActiveTab("gallery");
+  </script>
+</body>
+</html>
